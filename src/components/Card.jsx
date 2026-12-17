@@ -1,20 +1,47 @@
+import { useContext } from "react"
+import { NotesContext } from "../NotesContext"
 
-export default function Card(props) {
-    return<>
-        <div >
-        <div className="note-card">
+export default function Card({ id }) {
 
-        <h1 className="text-bold">{props.title}</h1>
-        <p >{props.content}</p>
-        <h3 >{props.date}</h3>
-        
-        </div>
-       <div className="m-4 flex justify-center space-x-4" >
-        <button onClick={()=>props.edit(props.id)} className="border pr-2 pl-2 ro">Edit</button>
-        <button onClick={()=>props.del(props.id)} className="border pr-2 pl-2 rounded-lg">Delete</button>
-       </div>
+    const { notes, deletenote, editnote } = useContext(NotesContext)
 
-        
-        </div>
-    </>
+    const note = notes.find((item) => item.id === id)
+
+    if (!note) return null
+
+    return (
+        <>
+            <div>
+
+                <div className="note-card">
+
+                    <h1 className="text-bold">{note.title}</h1>
+
+                    <p>{note.content}</p>
+
+                    <h3>{note.date}</h3>
+
+                </div>
+
+                <div className="m-4 flex justify-center space-x-4">
+
+                    <button
+                        onClick={() => editnote(id)}
+                        className="border pr-2 pl-2 rounded-lg"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        onClick={() => deletenote(id)}
+                        className="border pr-2 pl-2 rounded-lg"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+        </>
+    )
 }
